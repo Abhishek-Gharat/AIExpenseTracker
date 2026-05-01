@@ -1,21 +1,20 @@
-# AI Expense Tracker (React + Vite + Gemini)
+# AI Expense Tracker (React + Vite + OpenRouter)
 
 This project recreates an AI-powered Expense Tracker with:
 
-- Gemini AI extraction of expense details
+- AI extraction of expense details using OpenRouter
 - Voice input using the Web Speech API
 - A UI that displays extracted expense data and a running expense list
 
 ## Tech Stack
 
 - React + Vite
-- Express server for Gemini API calls
-- `@google/genai` SDK
+- Express server for OpenRouter API calls
 - Web Speech API (`SpeechRecognition` / `webkitSpeechRecognition`)
 
-## 1) Get Gemini API Key
+## 1) Get OpenRouter API Key
 
-1. Open Google AI Studio.
+1. Open OpenRouter dashboard.
 2. Generate an API key.
 3. Create a `.env` file in the project root from `.env.example`:
 
@@ -26,8 +25,10 @@ copy .env.example .env
 4. Set your key:
 
 ```env
-GEMINI_API_KEY=your_real_key_here
-GEMINI_MODEL=gemini-2.5-flash
+OPENROUTER_API_KEY=your_real_key_here
+OPENROUTER_MODEL=google/gemini-2.0-flash-001
+OPENROUTER_API_URL=https://openrouter.ai/api/v1/chat/completions
+AI_RETRY_COUNT=3
 PORT=5000
 ```
 
@@ -51,7 +52,7 @@ npm run dev
 1. Enter or speak expense text.
 2. Click **Extract with Gemini**.
 3. The frontend sends text to `/api/extract-expense`.
-4. Backend calls Gemini and returns structured JSON:
+4. Backend calls OpenRouter and returns structured JSON:
    - `title`
    - `amount`
    - `category`
@@ -64,4 +65,3 @@ npm run dev
 
 - Works in browsers that support Web Speech API (typically Chrome/Edge).
 - If mic permission is denied, the app will show an error message.
-

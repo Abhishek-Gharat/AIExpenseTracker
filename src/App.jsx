@@ -121,7 +121,7 @@ function App() {
     <main className="app-shell">
       <section className="app-card">
         <h1>AI Expense Tracker</h1>
-        <p className="subtitle">Write or speak your expense and let Gemini extract structured details.</p>
+        <p className="subtitle">Write or speak your expense and let AI extract structured details.</p>
 
         <label htmlFor="expense-text" className="label">
           Expense Text
@@ -136,7 +136,7 @@ function App() {
 
         <div className="action-row">
           <button type="button" onClick={handleExtractExpense} disabled={isExtracting}>
-            {isExtracting ? "Extracting..." : "Extract with Gemini"}
+            {isExtracting ? "Extracting..." : "Extract with AI"}
           </button>
 
           <button
@@ -215,4 +215,3 @@ function App() {
 }
 
 export default App;
-
